@@ -155,6 +155,10 @@ class Collector(QWidget):
         self.store.add_samples(rows)
 
     def tick(self):
+        stop_file=getattr(self.args,'stop_file',None)
+        if stop_file is not None and stop_file.exists():
+            self.close()
+            return
         now = time.monotonic()
         self.record_packets(now)
         if self.mode == "viewing":
@@ -339,6 +343,7 @@ def main():
     parser.add_argument("--screen", type=int, default=None)
     parser.add_argument("--break-every", type=int, default=50)
     parser.add_argument("--ui-only", action="store_true")
+    parser.add_argument("--stop-file", type=Path)
     args = parser.parse_args()
     if not math.isfinite(args.duration) or not 1 <= args.duration <= 60 or args.break_every < 1:
         parser.error("Показ: от 1 до 60 секунд; интервал перерывов: от 1 изображения.")

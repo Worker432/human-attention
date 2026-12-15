@@ -27,12 +27,12 @@ class HeatmapDensity:
                     self.values[offset+x] += wx*wy
             self.count += 1
 
-    def image(self):
+    def image(self, maximum=None):
         if not self.count:
             return QImage()
         image = QImage(self.w, self.h, QImage.Format.Format_ARGB32)
         image.fill(0)
-        peak = max(self.values)
+        peak = max(self.values) if maximum is None else maximum
         if peak:
             for i, value in enumerate(self.values):
                 level = value/peak

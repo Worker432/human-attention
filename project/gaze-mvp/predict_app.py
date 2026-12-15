@@ -239,6 +239,15 @@ class PredictionPanel(QDialog):
         if name:
             self.set_image(Path(name))
 
+    def open_camera(self):
+        if self.worker or self.aggregate_job:
+            self.status.setText('Дождитесь завершения прогноза перед запуском камеры.')
+            return
+        from live_camera_app import LiveCameraPanel
+        self.stop()
+        dialog = LiveCameraPanel(self)
+        dialog.exec()
+
     def open_gallery(self):
         if self.worker or not self.image_path:
             return
